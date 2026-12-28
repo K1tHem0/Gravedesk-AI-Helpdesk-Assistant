@@ -42,3 +42,4 @@ The AI runs on Cloudflare Workers AI, so there's no API key. The free daily limi
 - It doesn't send tickets anywhere. You copy them.
 - The AI can pick the wrong article.
 - Password hiding catches common wording, not every way someone could type one.
+- 
