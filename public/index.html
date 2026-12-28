@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Gravedesk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A gothic IT helpdesk. Describe a PC problem, try checked fixes, and get a support ticket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Spectral:ital,wght@0,400;0,600;1,400&family=UnifrakturCook:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Gravedesk</h1>
+  <p>Tell the desk what’s wrong with your PC. It’ll find a fix to try, or write the ticket for you.</p>
+  <div id="drips" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="arch">
+    <svg id="scene" viewBox="0 0 400 440" role="img" aria-label="An old haunted computer on a stone slab between candles, under a red moon" data-mood="dead">
+      <defs>
+        <clipPath id="window"><path d="M14 432V196C14 116 108 58 200 12c92 46 186 104 186 184v236z"/></clipPath>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1a0410"/><stop offset="1" stop-color="#5c0a1e"/></linearGradient>
+        <radialGradient id="moon"><stop stop-color="#ff5a6a"/><stop offset=".85" stop-color="#d3142c"/><stop offset="1" stop-color="#b00d24"/></radialGradient>
+        <radialGradient id="halo"><stop stop-color="#ff2a4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a4a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="frame" x2="0" y2="1"><stop stop-color="#ff1f8f"/><stop offset=".5" stop-color="#d0122a"/><stop offset="1" stop-color="#5e0713"/></linearGradient>
+      </defs>
+      <g clip-path="url(#window)">
+        <rect width="400" height="440" fill="url(#sky)"/>
+        <circle cx="200" cy="150" r="150" fill="url(#halo)"/>
+        <circle cx="200" cy="150" r="84" fill="url(#moon)"/>
+        <path fill="#2a0613" d="M0 440V250l22-8 10-46 10 46 26 6v-40l14-50 14 50v52l30 6v174zM400 440V262l-18-10-10-54-10 54-24 4v-28l-16-60-16 60v40l-34 4v168z"/>
+        <path fill="#12030a" d="M0 366q100-16 200-16t200 16v74H0z"/>
+        <path fill="#3a2530" d="M52 358h296l16 26H36z"/><path fill="#22141c" d="M36 384h328v56H36z"/>
+        <g class="candle"><path fill="#e9d6cf" d="M72 300h26v62H72z"/><path fill="#b89c98" d="M90 300h8v62h-8z"/><path fill="#e9d6cf" d="M72 304q-7 0-7 16 0 8 4 8t4-8z"/><path class="flame" fill="#ffb35c" d="M85 298c-10-9-6-20 1-32 8 12 11 23-1 32z"/></g>
+        <g class="candle"><path fill="#e9d6cf" d="M306 318h26v44h-26z"/><path fill="#b89c98" d="M324 318h8v44h-8z"/><path class="flame" fill="#ffb35c" d="M319 316c-10-9-6-20 1-32 8 12 11 23-1 32z"/></g>
+        <path fill="#6b5a62" d="M160 330h80l10 32H150z"/>
+        <path fill="#8d7a80" d="M122 204q0-12 12-12h132q12 0 12 12v116q0 12-12 12H134q-12 0-12-12z"/>
+        <path fill="#5f4e57" d="M262 192h4q12 0 12 12v116q0 12-12 12h-4z"/>
+        <rect x="136" y="206" width="118" height="92" rx="12" fill="#1a0510"/>
+        <rect class="glass" x="141" y="211" width="108" height="82" rx="9"/>
+        <g class="face dead"><path d="M164 236l16 18m0-18l-16 18M210 236l16 18m0-18l-16 18M180 274q15-10 30 0"/></g>
+        <g class="face awake"><path d="M172 236v16M218 236v16M182 272h26"/></g>
+        <g class="face thinking"><path d="M170 254h.1M195 254h.1M220 254h.1"/></g>
+        <g class="face happy"><path d="M162 250q10-14 20 0M208 250q10-14 20 0M176 266q19 20 38 0"/></g>
+        <circle cx="146" cy="315" r="4" fill="#ff1f5a"/><path stroke="#5f4e57" stroke-width="4" stroke-linecap="round" d="M216 315h34"/>
+        <path fill="none" stroke="#d9c6cc" stroke-opacity=".6" stroke-width="1.5" d="M278 204q14 22 34 26M278 232q18 6 34-2M278 192q20 12 34 38m-22-34q-2 18-12 22m22-4q-4 12-16 14"/>
+      </g>
+      <path fill="none" stroke="url(#frame)" stroke-width="8" stroke-linejoin="round" d="M14 432V196C14 116 108 58 200 12c92 46 186 104 186 184v236z"/>
+    </svg>
+  </div>
+
+  <section class="chat" aria-label="Helpdesk chat">
+    <div id="log" role="log" aria-live="polite"></div>
+    <div id="choices"></div>
+    <form id="form">
+      <label for="text" id="label">What’s wrong?</label>
+      <textarea id="text" rows="2" maxlength="1000" placeholder="For example: my Wi-Fi keeps dropping since yesterday"></textarea>
+      <div class="row"><button type="submit" id="send">Send</button><button type="button" class="plain" id="reset">Start again</button></div>
+    </form>
+    <p id="note" class="small"></p>
+  </section>
+
+  <section class="ticket" aria-labelledby="ticket-title">
+    <h2 id="ticket-title">Ticket <span id="t-id"></span></h2>
+    <p id="t-priority"></p>
+    <dl>
+      <dt>Status</dt><dd id="t-status"></dd>
+      <dt>Category</dt><dd id="t-category"></dd>
+      <dt>Problem</dt><dd id="t-summary"></dd>
+      <dt>Already tried</dt><dd><ol id="t-tried"></ol></dd>
+    </dl>
+    <label for="impact">Who does it affect?</label>
+    <select id="impact"></select>
+    <label for="urgency">How urgent is it?</label>
+    <select id="urgency"></select>
+    <button type="button" id="copy">Copy ticket</button>
+    <p class="small">This desk doesn’t send tickets anywhere. Copy it and give it to your IT team.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Every fix comes from a checked list. The AI only picks which one to show. The steps are for Windows 11, so some menus look different on Windows 10.</p>
+  <p>Made by k1them0.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
