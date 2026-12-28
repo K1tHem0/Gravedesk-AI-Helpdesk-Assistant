@@ -93,7 +93,7 @@ function draw() {
     ],
   };
   $('choices').replaceChildren(...kinds[ticket.choices.kind]());
-  $('scene').dataset.mood = ticket.mood;
+  $('scene').dataset.mood = ticket.mood; // scene.js watches this and changes the face
   $('label').textContent = ticket.messages.length ? 'Add more detail' : 'What’s wrong?';
 
   const p = priorityOf(ticket.impact, ticket.urgency);
@@ -275,12 +275,6 @@ for (const [id, options] of [['impact', IMPACT], ['urgency', URGENCY]]) {
   $(id).append(...Object.entries(options).map(([value, text]) => { const o = el('option', '', text); o.value = value; return o; }));
   $(id).addEventListener('change', () => { ticket[id] = Number($(id).value); draw(); });
 }
-
-$('drips').append(...[[3, 13, 54], [9, 7, 22], [17, 10, 38], [29, 6, 15], [38, 9, 30], [52, 6, 18], [63, 8, 26], [74, 12, 48], [82, 6, 16], [90, 9, 34], [96, 13, 60]].map(([x, w, h], i) => {
-  const drip = el('i');
-  drip.style.cssText = `--x:${x}%;--w:${w}px;--h:${h}px;animation-delay:${(i * 7 % 11) / 10}s`;
-  return drip;
-}));
 
 $('note').textContent = AI_NOTE;
 load();

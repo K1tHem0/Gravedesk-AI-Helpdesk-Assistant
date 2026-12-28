@@ -11,6 +11,9 @@ Read this with the code open. The aim is that you could explain every part in an
 | `public/ai-shared.js` | Instructions for the AI, and checks on its answers |
 | `public/ai.js` | Asks the server for the AI's decision |
 | `public/app.js` | Runs the conversation and draws the page |
+| `public/scene.js` | Moves the haunted PC, the candles and the blood |
+| `public/ascii.js` | Draws grids of characters, quickly |
+| `public/art.js` | The pictures, already turned into characters |
 | `src/worker.js` | Runs on Cloudflare and talks to the AI |
 | `test/desk.test.js` | Checks that it all still works |
 
